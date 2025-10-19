@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "meta": {
+    "name": "Brain Activity",
+    "bank_id": 1,
+    "slot_id": 0,
+    "source_sha1": "a6v14012",
+    "original_name_bytes": "QnJhaW4gQWN0aXZpdHk=",
+    "author": "Alesis",
+    "description": "Classic A6 arpeggiated sequence preset",
+    "tags": ["arpeggio", "sequence", "classic"],
+    "volume_dB": -3.0
+  },
+  "voice": {
+    "glide_ms": 0.0,
+    "unison_count": 1,
+    "unison_detune_norm": 0.2,
+    "stereo_spread_norm": 0.3
+  },
+  "osc1": {
+    "wave": "saw",
+    "detune_semitones": 0.0,
+    "pw": 0.5,
+    "sync_to_osc2": false
+  },
+  "osc2": {
+    "wave": "square",
+    "detune_semitones": -0.07,
+    "pw": 0.5
+  },
+  "mixer": {
+    "sub.level": -144.0,
+    "noise.level": -60.0,
+    "ring.enable": false
+  },
+  "routing": {
+    "prefilt.route_AB": 0.5,
+    "filter.routing_mode": "series",
+    "filter.series_mix": 0.5
+  },
+  "filtA": {
+    "mode": "ladder_lp24",
+    "cutoff_Hz": 1200.0,
+    "resonance_norm": 0.4,
+    "keytrack_norm": 0.5
+  },
+  "filtB": {
+    "mode": "bp12",
+    "cutoff_Hz": 3000.0,
+    "resonance_norm": 0.3,
+    "keytrack_norm": 0.5
+  },
+  "env_amp": {
+    "attack_ms": 10.0,
+    "decay_ms": 100.0,
+    "sustain": 0.6,
+    "release_ms": 200.0,
+    "curve": "exp"
+  },
+  "env_filt": {
+    "attack_ms": 20.0,
+    "decay_ms": 150.0,
+    "sustain": 0.4,
+    "release_ms": 300.0,
+    "amount_norm": 0.6,
+    "curve": "exp"
+  },
+  "lfo1": {
+    "shape": "saw",
+    "rate_Hz": 0.5,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "lfo2": {
+    "shape": "square",
+    "rate_Hz": 4.0,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "mod": [
+    {
+      "source": "lfo1",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.3,
+      "ignored": false
+    },
+    {
+      "source": "lfo2",
+      "destination": "osc1.pw",
+      "depth_norm": 0.2,
+      "ignored": false
+    },
+    {
+      "source": "velocity",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.4,
+      "ignored": false
+    }
+  ],
+  "fx": {
+    "mode": "single",
+    "send": 0.15,
+    "mix": 0.2,
+    "A": {
+      "type": "delay",
+      "params": {}
+    },
+    "B": {
+      "type": "reverb",
+      "params": {}
+    }
+  },
+  "out": {
+    "gain_dB": -3.0
+  },
+  "compat": {}
+}

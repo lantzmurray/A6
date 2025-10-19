@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "meta": {
+    "name": "Blue Static",
+    "bank_id": 0,
+    "slot_id": 0,
+    "source_sha1": "default",
+    "original_name_bytes": "Qmx1ZSBTdGF0aWM=",
+    "author": "L6 Nova",
+    "description": "Default preset with blue atmospheric sound",
+    "tags": ["atmospheric", "pad", "blue"],
+    "volume_dB": -6.0
+  },
+  "voice": {
+    "glide_ms": 0.0,
+    "unison_count": 1,
+    "unison_detune_norm": 0.2,
+    "stereo_spread_norm": 0.3
+  },
+  "osc1": {
+    "wave": "saw",
+    "detune_semitones": 0.0,
+    "pw": 0.5,
+    "sync_to_osc2": false
+  },
+  "osc2": {
+    "wave": "saw",
+    "detune_semitones": -0.05,
+    "pw": 0.5
+  },
+  "mixer": {
+    "sub.level": -144.0,
+    "noise.level": -30.0,
+    "ring.enable": false
+  },
+  "routing": {
+    "prefilt.route_AB": 0.5,
+    "filter.routing_mode": "series",
+    "filter.series_mix": 0.5
+  },
+  "filtA": {
+    "mode": "ladder_lp24",
+    "cutoff_Hz": 800.0,
+    "resonance_norm": 0.3,
+    "keytrack_norm": 0.5
+  },
+  "filtB": {
+    "mode": "bp12",
+    "cutoff_Hz": 2000.0,
+    "resonance_norm": 0.2,
+    "keytrack_norm": 0.5
+  },
+  "env_amp": {
+    "attack_ms": 50.0,
+    "decay_ms": 200.0,
+    "sustain": 0.7,
+    "release_ms": 800.0,
+    "curve": "exp"
+  },
+  "env_filt": {
+    "attack_ms": 100.0,
+    "decay_ms": 300.0,
+    "sustain": 0.5,
+    "release_ms": 500.0,
+    "amount_norm": 0.4,
+    "curve": "exp"
+  },
+  "lfo1": {
+    "shape": "sine",
+    "rate_Hz": 0.3,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "lfo2": {
+    "shape": "triangle",
+    "rate_Hz": 2.1,
+    "sync_div": "off",
+    "phase_deg": 45.0,
+    "keyreset": false
+  },
+  "mod": [
+    {
+      "source": "lfo1",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.25,
+      "ignored": false
+    },
+    {
+      "source": "lfo2",
+      "destination": "osc1.pw",
+      "depth_norm": 0.15,
+      "ignored": false
+    },
+    {
+      "source": "velocity",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.3,
+      "ignored": false
+    }
+  ],
+  "fx": {
+    "mode": "single",
+    "send": 0.2,
+    "mix": 0.25,
+    "A": {
+      "type": "hall",
+      "params": {}
+    },
+    "B": {
+      "type": "delay",
+      "params": {}
+    }
+  },
+  "out": {
+    "gain_dB": -6.0
+  },
+  "compat": {}
+}

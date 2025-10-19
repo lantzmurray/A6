@@ -1,0 +1,49 @@
+# Exclude Reference folder
+Reference/
+
+# Build directories
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# IDE files
+.vscode/
+*.vcxproj*
+*.sln
+*.user
+*.filters
+
+# CMake build files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.make
+
+# JUCE build artifacts
+JuceLibraryCode/
+*_artefacts/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Lock files
+.*.swp
+.*.swo
+.*.lock

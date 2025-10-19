@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "meta": {
+    "name": "Acidic    +( )+",
+    "bank_id": 1,
+    "slot_id": 4,
+    "source_sha1": "a6v14012",
+    "original_name_bytes": "QWNpZGljICAgICsoICkr",
+    "author": "Alesis",
+    "description": "Classic A6 acid bass sound",
+    "tags": ["bass", "acid", "classic"],
+    "volume_dB": 0.0
+  },
+  "voice": {
+    "glide_ms": 50.0,
+    "unison_count": 1,
+    "unison_detune_norm": 0.0,
+    "stereo_spread_norm": 0.1
+  },
+  "osc1": {
+    "wave": "saw",
+    "detune_semitones": 0.0,
+    "pw": 0.5,
+    "sync_to_osc2": false
+  },
+  "osc2": {
+    "wave": "saw",
+    "detune_semitones": 0.0,
+    "pw": 0.5
+  },
+  "mixer": {
+    "sub.level": -144.0,
+    "noise.level": -144.0,
+    "ring.enable": false
+  },
+  "routing": {
+    "prefilt.route_AB": 0.5,
+    "filter.routing_mode": "series",
+    "filter.series_mix": 0.5
+  },
+  "filtA": {
+    "mode": "ladder_lp24",
+    "cutoff_Hz": 500.0,
+    "resonance_norm": 0.8,
+    "keytrack_norm": 0.7
+  },
+  "filtB": {
+    "mode": "bp12",
+    "cutoff_Hz": 2000.0,
+    "resonance_norm": 0.2,
+    "keytrack_norm": 0.5
+  },
+  "env_amp": {
+    "attack_ms": 0.1,
+    "decay_ms": 50.0,
+    "sustain": 0.8,
+    "release_ms": 100.0,
+    "curve": "exp"
+  },
+  "env_filt": {
+    "attack_ms": 0.1,
+    "decay_ms": 200.0,
+    "sustain": 0.2,
+    "release_ms": 300.0,
+    "amount_norm": 0.8,
+    "curve": "exp"
+  },
+  "lfo1": {
+    "shape": "triangle",
+    "rate_Hz": 0.2,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "lfo2": {
+    "shape": "sine",
+    "rate_Hz": 0.1,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "mod": [
+    {
+      "source": "lfo1",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.4,
+      "ignored": false
+    },
+    {
+      "source": "env_filt",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.8,
+      "ignored": false
+    },
+    {
+      "source": "velocity",
+      "destination": "filtA.resonance_norm",
+      "depth_norm": 0.3,
+      "ignored": false
+    }
+  ],
+  "fx": {
+    "mode": "single",
+    "send": 0.1,
+    "mix": 0.15,
+    "A": {
+      "type": "overdrive",
+      "params": {}
+    },
+    "B": {
+      "type": "delay",
+      "params": {}
+    }
+  },
+  "out": {
+    "gain_dB": 0.0
+  },
+  "compat": {}
+}

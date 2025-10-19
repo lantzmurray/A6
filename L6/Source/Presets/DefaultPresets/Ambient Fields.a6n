@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "meta": {
+    "name": "Ambient Fields",
+    "bank_id": 1,
+    "slot_id": 15,
+    "source_sha1": "a6v14012",
+    "original_name_bytes": "QW1iaWVudCBGaWVsZHM=",
+    "author": "Alesis",
+    "description": "Classic A6 ambient pad sound",
+    "tags": ["pad", "ambient", "atmospheric"],
+    "volume_dB": -6.0
+  },
+  "voice": {
+    "glide_ms": 0.0,
+    "unison_count": 4,
+    "unison_detune_norm": 0.15,
+    "stereo_spread_norm": 0.5
+  },
+  "osc1": {
+    "wave": "sine",
+    "detune_semitones": 0.0,
+    "pw": 0.5,
+    "sync_to_osc2": false
+  },
+  "osc2": {
+    "wave": "triangle",
+    "detune_semitones": 0.02,
+    "pw": 0.5
+  },
+  "mixer": {
+    "sub.level": -24.0,
+    "noise.level": -48.0,
+    "ring.enable": false
+  },
+  "routing": {
+    "prefilt.route_AB": 0.5,
+    "filter.routing_mode": "parallel",
+    "filter.series_mix": 0.5
+  },
+  "filtA": {
+    "mode": "ladder_lp24",
+    "cutoff_Hz": 2000.0,
+    "resonance_norm": 0.2,
+    "keytrack_norm": 0.3
+  },
+  "filtB": {
+    "mode": "bp12",
+    "cutoff_Hz": 1500.0,
+    "resonance_norm": 0.15,
+    "keytrack_norm": 0.3
+  },
+  "env_amp": {
+    "attack_ms": 2000.0,
+    "decay_ms": 3000.0,
+    "sustain": 0.7,
+    "release_ms": 4000.0,
+    "curve": "exp"
+  },
+  "env_filt": {
+    "attack_ms": 1500.0,
+    "decay_ms": 2000.0,
+    "sustain": 0.5,
+    "release_ms": 3000.0,
+    "amount_norm": 0.3,
+    "curve": "exp"
+  },
+  "lfo1": {
+    "shape": "sine",
+    "rate_Hz": 0.1,
+    "sync_div": "off",
+    "phase_deg": 0.0,
+    "keyreset": false
+  },
+  "lfo2": {
+    "shape": "triangle",
+    "rate_Hz": 0.05,
+    "sync_div": "off",
+    "phase_deg": 90.0,
+    "keyreset": false
+  },
+  "mod": [
+    {
+      "source": "lfo1",
+      "destination": "filtA.cutoff_Hz",
+      "depth_norm": 0.2,
+      "ignored": false
+    },
+    {
+      "source": "lfo2",
+      "destination": "osc2.detune_semitones",
+      "depth_norm": 0.1,
+      "ignored": false
+    },
+    {
+      "source": "velocity",
+      "destination": "env_amp.attack_ms",
+      "depth_norm": -0.3,
+      "ignored": false
+    }
+  ],
+  "fx": {
+    "mode": "dual",
+    "send": 0.3,
+    "mix": 0.4,
+    "A": {
+      "type": "hall",
+      "params": {}
+    },
+    "B": {
+      "type": "chorus",
+      "params": {}
+    }
+  },
+  "out": {
+    "gain_dB": -6.0
+  },
+  "compat": {}
+}
